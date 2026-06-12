@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتاب ذكريات تفاعلي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">📖 عالمنا الصغير</h1>
+            <p class="site-subtitle">بين السطور والذكريات</p>
+        </div>
+    </header>
+
+    <!-- شريط التنقل العلوي -->
+<nav class="site-nav" id="site-nav">
+    <ul class="nav-list">
+        <li><a href="#gallery" onclick="smoothScroll(event, 'gallery')">📸</a></li>
+        <li><a href="#novel" onclick="smoothScroll(event, 'novel')">📖</a></li>
+        <li><a href="#videos" onclick="smoothScroll(event, 'videos')">🎥</a></li>
+        <li><a href="#stickers" onclick="smoothScroll(event, 'stickers')">😊</a></li>
+        <li><a href="#timeline" onclick="smoothScroll(event, 'timeline')">🕰️</a></li>
+        <li><a href="#daily-gift" onclick="smoothScroll(event, 'daily-gift')">🎁</a></li>
+        <li><a href="#message-box" onclick="smoothScroll(event, 'message-box')">💌</a></li>
+        <li><a href="#songs" onclick="smoothScroll(event, 'songs')">🎵</a></li>
+        <li><a href="#quotes" onclick="smoothScroll(event, 'quotes')">🌙</a></li>
+        <li><a href="#wishes" onclick="smoothScroll(event, 'wishes')">⭐</a></li>
+        <li><a href="#day-counter" onclick="smoothScroll(event, 'day-counter')">📅</a></li>
+        <li><a href="#today-thought" onclick="smoothScroll(event, 'today-thought')">💭</a></li>
+        <li><a href="#secret-corner" onclick="smoothScroll(event, 'secret-corner')">🔐</a></li>
+    </ul>
+</nav>
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <!-- قسم الترحيب -->
+            <section class="welcome-section">
+                <h2>مرحباً بك في كتاب الذكريات</h2>
+                <p>هنا مساحة خاصة تجمع الذكريات والمشاعر واللحظات الجميلة.</p>
+                <p>تصفح فصول قصتنا، صورنا، فيديوهاتنا، وكل ما بنيناه معاً.</p>
+            </section>
+
+            <!-- ===== قسم معرض الصور ===== -->
+            <section class="section-box" id="gallery">
+                <h2>📸 معرض الصور</h2>
+                <p>صورنا معاً... كل صورة تحكي حكاية.</p>
+                
+                <div class="gallery-grid">
+                    <!-- الصورة 1 -->
+                    <div class="gallery-item" onclick="openLightbox('images/photo1.jpg', '١٥ مايو ٢٠٢٣', 'أول صورة جمعتنا معاً في الحديقة')">
+                        <img src="images/photo1.jpg" alt="ذكرى 1">
+                        <div class="gallery-overlay">
+                            <span>🔍 اضغط للتكبير</span>
+                        </div>
+                    </div>
+                    <!-- الصورة 2 -->
+                    <div class="gallery-item" onclick="openLightbox('images/photo2.jpg', '٢٠ يونيو ٢٠٢٣', 'يوم المطر الجميل')">
+                        <img src="images/photo2.jpg" alt="ذكرى 2">
+                        <div class="gallery-overlay">
+                            <span>🔍 اضغط للتكبير</span>
+                        </div>
+                    </div>
+                    <!-- الصورة 3 -->
+                    <div class="gallery-item" onclick="openLightbox('images/photo3.jpg', '١٠ أغسطس ٢٠٢٣', 'ضحكتنا التي لا تُنسى')">
+                        <img src="images/photo3.jpg" alt="ذكرى 3">
+                        <div class="gallery-overlay">
+                            <span>🔍 اضغط للتكبير</span>
+                        </div>
+                    </div>
+                    <!-- الصورة 4 -->
+                    <div class="gallery-item" onclick="openLightbox('images/photo4.jpg', '٥ سبتمبر ٢٠٢٣', 'غروب الشمس على الشاطئ')">
+                        <img src="images/photo4.jpg" alt="ذكرى 4">
+                        <div class="gallery-overlay">
+                            <span>🔍 اضغط للتكبير</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- نافذة تشغيل الفيديو -->
+<div id="video-modal" class="video-modal" onclick="closeVideoModal()">
+    <span class="video-modal-close">&times;</span>
+    <div class="video-modal-content" onclick="event.stopPropagation()">
+        <iframe id="video-frame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div id="video-caption">
+            <h3 id="video-title"></h3>
+            <span id="video-date"></span>
+            <p id="video-desc"></p>
+        </div>
+    </div>
+</div>
+
+          <!-- قسم الرواية -->
+<section class="section-box" id="novel">
+    <h2>📖 الرواية</h2>
+    <p>قصتنا من البداية، فصلاً فصلاً.</p>
+    
+    <div class="novel-chapters">
+        <!-- الفصل الأول -->
+        <div class="chapter-card">
+            <h3>الفصل الأول: بداية التعارف</h3>
+            <span class="chapter-date">📅 ١ يناير ٢٠٢٣</span>
+            <button class="toggle-chapter" onclick="toggleChapter(this)">📖 اقرأ الفصل</button>
+            <div class="chapter-body" style="display: none;">
+                <p>
+                    في يوم من الأيام، جمعتنا الصدفة في مكان لم نكن نتوقع فيه أن نلتقي. كان اللقاء الأول مليئًا بالخجل والابتسامات الخفيفة. تبادلنا أطراف الحديث وكأن أيدينا امتدت لجسر غير مرئي بين عالمين. منذ تلك اللحظة، بدأت قصتنا.
+                </p>
+            </div>
+        </div>
+
+        <!-- الفصل الثاني -->
+        <div class="chapter-card">
+            <h3>الفصل الثاني: أول محادثة طويلة</h3>
+            <span class="chapter-date">📅 ١٥ يناير ٢٠٢٣</span>
+            <button class="toggle-chapter" onclick="toggleChapter(this)">📖 اقرأ الفصل</button>
+            <div class="chapter-body" style="display: none;">
+                <p>
+                    بعد أيام من اللقاء الأول، تجاذبنا أطراف الحديث لساعات. تحدثنا عن الأحلام والمخاوف والتفاصيل الصغيرة التي تصنع الفرق. شعرت حينها أن هذا الشخص يفهمني دون حاجة إلى كثير من الكلمات.
+                </p>
+            </div>
+        </div>
+
+        <!-- الفصل الثالث -->
+        <div class="chapter-card">
+            <h3>الفصل الثالث: موقف لا يُنسى</h3>
+            <span class="chapter-date">📅 ٢٠ فبراير ٢٠٢٣</span>
+            <button class="toggle-chapter" onclick="toggleChapter(this)">📖 اقرأ الفصل</button>
+            <div class="chapter-body" style="display: none;">
+                <p>
+                    في ليلة ماطرة، وبينما كنا نسير معاً، انزلق أحدنا وكدنا أن نضحك حتى البكاء. كان موقفًا بسيطًا، لكنه حُفر في الذاكرة كواحد من أجمل لحظات الصدق والعفوية التي جمعتنا.
+                </p>
+            </div>
+        </div>
+
+        <!-- الفصل الرابع -->
+        <div class="chapter-card">
+            <h3>الفصل الرابع: أيام التحدي والصبر</h3>
+            <span class="chapter-date">📅 ١٠ مارس ٢٠٢٣</span>
+            <button class="toggle-chapter" onclick="toggleChapter(this)">📖 اقرأ الفصل</button>
+            <div class="chapter-body" style="display: none;">
+                <p>
+                    لم تكن كل الأيام سهلة، فقد مررنا بلحظات من التعب والاختبارات. لكن في كل مرة كنا نجد في وجودنا معاً القوة لنستمر. علمتني تلك الأيام أن العلاقة الحقيقية لا تقاس بالأيام الجميلة فقط، بل بالقدرة على تجاوز الصعاب معًا.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+          <!-- قسم الفيديوهات -->
+<section class="section-box" id="videos">
+    <h2>🎥 الفيديوهات</h2>
+    <p>لحظات متحركة تبقى في القلب.</p>
+    
+    <div class="videos-grid">
+        <!-- فيديو 1 -->
+        <div class="video-card" onclick="openVideoModal('jNQXAC9IVRw', 'أول فيديو معًا', '٢ يناير ٢٠٢٣', 'هذا الفيديو يذكرنا بأول نزهة لنا معًا، ضحكنا فيه كثيرًا.')">
+            <img src="https://img.youtube.com/vi/jNQXAC9IVRw/hqdefault.jpg" alt="فيديو 1">
+            <div class="video-play-btn">▶️</div>
+            <div class="video-info">
+                <h4>أول فيديو معًا</h4>
+                <span class="video-date">٢ يناير ٢٠٢٣</span>
+            </div>
+        </div>
+
+        <!-- فيديو 2 -->
+        <div class="video-card" onclick="openVideoModal('dQw4w9WgXcQ', 'أغنية مضحكة', '١٤ فبراير ٢٠٢٣', 'فيديو أضحكنا جدًا في عيد الحب، ما زلنا نضحك كلما شاهدناه.')">
+            <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="فيديو 2">
+            <div class="video-play-btn">▶️</div>
+            <div class="video-info">
+                <h4>أغنية مضحكة</h4>
+                <span class="video-date">١٤ فبراير ٢٠٢٣</span>
+            </div>
+        </div>
+
+        <!-- فيديو 3 -->
+        <div class="video-card" onclick="openVideoModal('3JZ_D3ELwOQ', 'لحظة غروب', '٨ مارس ٢٠٢٣', 'غروب الشمس على البحر، لحظة هادئة لا تُنسى.')">
+            <img src="https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg" alt="فيديو 3">
+            <div class="video-play-btn">▶️</div>
+            <div class="video-info">
+                <h4>لحظة غروب</h4>
+                <span class="video-date">٨ مارس ٢٠٢٣</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- قسم الستيكرز -->
+<section class="section-box" id="stickers">
+    <h2>😊 الستيكرز</h2>
+    <p>ملصقات مضحكة ولطيفة بيننا.</p>
+    
+    <div class="stickers-grid">
+        <div class="sticker-item" title="وجه مضحك">🤪</div>
+        <div class="sticker-item" title="حب">😍</div>
+        <div class="sticker-item" title="قهقهة">🤣</div>
+        <div class="sticker-item" title="مفاجأة">😲</div>
+        <div class="sticker-item" title="عناق">🤗</div>
+        <div class="sticker-item" title="قبلة">😘</div>
+        <div class="sticker-item" title="وجه عاشق">🥰</div>
+        <div class="sticker-item" title="دموع فرح">🥹</div>
+        <div class="sticker-item" title="قلب">❤️</div>
+        <div class="sticker-item" title="وردة">🌹</div>
+        <div class="sticker-item" title="هدية">🎁</div>
+        <div class="sticker-item" title="نجوم">✨</div>
+    </div>
+</section>
+
+           <!-- قسم الخط الزمني للذكريات -->
+<section class="section-box" id="timeline">
+    <h2>🕰️ الخط الزمني للذكريات</h2>
+    <p>رحلة علاقتنا خطوة بخطوة.</p>
+    
+    <div class="timeline-container">
+        <!-- محطة 1 -->
+        <div class="timeline-item left">
+            <div class="timeline-dot">📍</div>
+            <div class="timeline-content">
+                <span class="timeline-date">١ يناير ٢٠٢٣</span>
+                <h3>بداية التعارف</h3>
+                <p>أول لقاء جمعنا، تبادلنا الابتسامات الخجولة، وبدأت الحكاية.</p>
+            </div>
+        </div>
+
+        <!-- محطة 2 -->
+        <div class="timeline-item right">
+            <div class="timeline-dot">💬</div>
+            <div class="timeline-content">
+                <span class="timeline-date">١٠ يناير ٢٠٢٣</span>
+                <h3>أول رسالة</h3>
+                <p>أرسلتُ لكِ أول رسالة نصية، وكانت بداية حوارنا الطويل.</p>
+            </div>
+        </div>
+
+        <!-- محطة 3 -->
+        <div class="timeline-item left">
+            <div class="timeline-dot">☕</div>
+            <div class="timeline-content">
+                <span class="timeline-date">٢٠ فبراير ٢٠٢٣</span>
+                <h3>أول موعد قهوة</h3>
+                <p>جلسنا في المقهى لساعات، تحدثنا عن كل شيء وكأننا أصدقاء منذ زمن.</p>
+            </div>
+        </div>
+
+        <!-- محطة 4 -->
+        <div class="timeline-item right">
+            <div class="timeline-dot">😂</div>
+            <div class="timeline-content">
+                <span class="timeline-date">٥ مارس ٢٠٢٣</span>
+                <h3>موقف مضحك</h3>
+                <p>في ذلك اليوم انسكب العصير على ملابسي بالخطأ، وضحكنا حتى دمعت عيوننا.</p>
+            </div>
+        </div>
+
+        <!-- محطة 5 -->
+        <div class="timeline-item left">
+            <div class="timeline-dot">🎁</div>
+            <div class="timeline-content">
+                <span class="timeline-date">١٠ أبريل ٢٠٢٣</span>
+                <h3>أول هدية</h3>
+                <p>أعطيتني هدية بسيطة لكنها كانت أجمل شيء تلقيته في حياتي.</p>
+            </div>
+        </div>
+
+        <!-- محطة 6 -->
+        <div class="timeline-item right">
+            <div class="timeline-dot">🌧️</div>
+            <div class="timeline-content">
+                <span class="timeline-date">١٥ مايو ٢٠٢٣</span>
+                <h3>يوم المطر</h3>
+                <p>مشينا تحت المطر دون مظلة، ضحكنا وتبللنا بالكامل، ذكرى لا تُمحى.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+           <!-- قسم هدية اليوم -->
+<section class="section-box" id="daily-gift">
+    <h2>🎁 هدية اليوم</h2>
+    <p>اضغط على الصندوق لتكتشف مفاجأتك.</p>
+    
+    <div class="gift-area">
+        <div class="gift-box" onclick="openGift()" title="اضغط لفتح الهدية">
+            <span class="gift-icon">🎁</span>
+            <span class="gift-click-hint">اضغط هنا</span>
+        </div>
+        
+        <!-- مكان ظهور المفاجأة (مخفي بدايةً) -->
+        <div id="gift-surprise" class="gift-surprise" style="display:none;">
+            <span class="gift-ribbon">🎀</span>
+            <p id="gift-message"></p>
+            <button class="gift-again" onclick="openGift()">🎁 افتح هدية أخرى</button>
+        </div>
+    </div>
+</section>
+
+     <!-- صندوق الرسائل -->
+<section class="section-box" id="message-box">
+    <h2>💌 صندوق الرسائل</h2>
+    <p>اختر شعوراً أو موقفاً لتظهر لك رسالة خاصة.</p>
+    
+    <div class="message-area">
+        <!-- قائمة اختيار الفئة -->
+        <label class="message-label" for="message-select">اختر نوع الرسالة:</label>
+        <select id="message-select" class="message-select" onchange="showMessage()">
+            <option value="">-- اختر --</option>
+            <option value="happy">🌸 عندما تكون سعيدة</option>
+            <option value="tired">☁️ عندما تكون متعبة</option>
+            <option value="bored">🎈 عندما تشعر بالملل</option>
+            <option value="encourage">💪 رسالة تشجيع</option>
+            <option value="special">🎉 مناسبة خاصة</option>
+        </select>
+        
+        <!-- مكان ظهور الرسالة -->
+        <div id="message-card" class="message-card" style="display: none;">
+            <span class="message-icon"></span>
+            <p id="message-text"></p>
+        </div>
+    </div>
+</section>
+
+          <!-- زاوية الأغاني -->
+<section class="section-box" id="songs">
+    <h2>🎵 زاوية الأغاني</h2>
+    <p>الأغاني التي تجمعنا... كل أغنية تذكّرني بكِ.</p>
+    
+    <div class="songs-grid">
+        <!-- أغنية 1 -->
+        <div class="song-card" onclick="openVideoModal('QH2-TGUlwu4', 'Nyan Cat', 'أغنية مضحكة جمعتنا', 'أول مرة سمعناها معاً ضحكنا كثيراً، وصارت أغنيتنا السرية.')">
+            <img src="https://img.youtube.com/vi/QH2-TGUlwu4/hqdefault.jpg" alt="Nyan Cat">
+            <div class="song-play-btn">🎧</div>
+            <div class="song-info">
+                <h4>Nyan Cat</h4>
+                <span class="song-artist">Nyanyanyanyanyanyanya!</span>
+            </div>
+        </div>
+
+        <!-- أغنية 2 -->
+        <div class="song-card" onclick="openVideoModal('JGwWNGJdvx8', 'Shape of You', 'أول رقصة لنا', 'في ذلك المساء رقصنا على هذه الأغنية في المطبخ، ذكرى لا تُنسى.')">
+            <img src="https://img.youtube.com/vi/JGwWNGJdvx8/hqdefault.jpg" alt="Shape of You">
+            <div class="song-play-btn">🎧</div>
+            <div class="song-info">
+                <h4>Shape of You</h4>
+                <span class="song-artist">Ed Sheeran</span>
+            </div>
+        </div>
+
+        <!-- أغنية 3 -->
+        <div class="song-card" onclick="openVideoModal('kJQP7kiw5Fk', 'Despacito', 'أغنية الصيف', 'كنا نسمعها في السيارة أثناء رحلتنا إلى البحر.')">
+            <img src="https://img.youtube.com/vi/kJQP7kiw5Fk/hqdefault.jpg" alt="Despacito">
+            <div class="song-play-btn">🎧</div>
+            <div class="song-info">
+                <h4>Despacito</h4>
+                <span class="song-artist">Luis Fonsi</span>
+            </div>
+        </div>
+
+        <!-- أغنية 4 -->
+        <div class="song-card" onclick="openVideoModal('lp-EO5I60KA', 'Thinking Out Loud', 'أغنية الحب الهادئة', 'هذه الأغنية تذكّرني بكل لحظة هادئة قضيناها معاً.')">
+            <img src="https://img.youtube.com/vi/lp-EO5I60KA/hqdefault.jpg" alt="Thinking Out Loud">
+            <div class="song-play-btn">🎧</div>
+            <div class="song-info">
+                <h4>Thinking Out Loud</h4>
+                <span class="song-artist">Ed Sheeran</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+     <!-- ركن الاقتباسات -->
+<section class="section-box" id="quotes">
+    <h2>🌙 ركن الاقتباسات</h2>
+    <p>اقتباس ملهم في كل زيارة.</p>
+    
+    <div class="quote-area">
+        <div class="quote-card" id="quote-card">
+            <span class="quote-mark">“</span>
+            <p id="quote-text">اضغط على الزر لظهور اقتباس</p>
+            <span class="quote-author" id="quote-author"></span>
+        </div>
+        <button class="quote-refresh" onclick="showRandomQuote()">✨ اقتباس جديد</button>
+    </div>
+</section>
+
+       <!-- صندوق الأمنيات -->
+<section class="section-box" id="wishes">
+    <h2>⭐ صندوق الأمنيات</h2>
+    <p>أحلامنا وخططنا معاً. أضف أمنية وعندما تتحقق... ضع علامة.</p>
+    
+    <div class="wishes-area">
+        <!-- صندوق إضافة أمنية -->
+        <div class="add-wish-box">
+            <input type="text" id="wish-input" class="wish-input" placeholder="مثلاً: زيارة باريس معاً...">
+            <button class="wish-add-btn" onclick="addWish()">+ أضف الأمنية</button>
+        </div>
+        
+        <!-- قائمة الأمنيات -->
+        <ul id="wishes-list" class="wishes-list">
+            <!-- الأمنيات ستظهر هنا -->
+        </ul>
+    </div>
+</section>
+
+   <!-- عداد الأيام -->
+<section class="section-box" id="day-counter">
+    <h2>📅 عداد الأيام</h2>
+    <p>منذ أن بدأت قصتنا معاً...</p>
+    
+    <div class="counter-area">
+        <div class="counter-box">
+            <span class="counter-number" id="days-count">0</span>
+            <span class="counter-label">يومًا</span>
+        </div>
+        <p class="counter-date" id="start-date-text">منذ ١ يناير ٢٠٢٣</p>
+    </div>
+</section>
+
+    <!-- ماذا أفكر اليوم؟ -->
+<section class="section-box" id="today-thought">
+    <h2>💭 ماذا أفكر اليوم؟</h2>
+    <p>هنا يمكنك كتابة ما يدور في ذهنك اليوم. فكرة، شعور، أو رسالة.</p>
+    
+    <div class="thought-area">
+        <textarea id="thought-input" class="thought-input" placeholder="مثلاً: اليوم أشعر بالامتنان لأنكِ في حياتي..."></textarea>
+        <div class="thought-actions">
+            <button class="thought-save-btn" onclick="saveThought()">💾 احفظ الفكرة</button>
+            <span class="thought-date" id="thought-date"></span>
+        </div>
+        <div class="thought-display" id="thought-display" style="display:none;">
+            <p id="thought-text"></p>
+            <button class="thought-clear-btn" onclick="clearThought()">✕ مسح الفكرة</button>
+        </div>
+    </div>
+</section>
+
+    <!-- الركن السري -->
+<section class="section-box" id="secret-corner">
+    <h2>🔐 الركن السري</h2>
+    <p>محتويات خاصة لا تظهر إلا لمن يعرف السر.</p>
+    
+    <!-- صندوق كلمة المرور -->
+    <div id="secret-login" class="secret-login">
+        <input type="password" id="secret-password" class="secret-password-input" placeholder="أدخل كلمة المرور...">
+        <button class="secret-unlock-btn" onclick="unlockSecret()">🔓 فتح</button>
+        <p id="secret-error" class="secret-error" style="display: none;">❌ كلمة المرور غير صحيحة</p>
+    </div>
+    
+    <!-- المحتوى السري (مخفي) -->
+    <div id="secret-content" class="secret-content" style="display: none;">
+        <div class="secret-card">
+            <span class="secret-emoji">💝</span>
+            <h3>رسالة سرية جداً</h3>
+            <p>أنتِ أغلى شخص في حياتي، وهذه الكلمات لا يراها أحد غيرنا. شكراً لأنكِ أنتِ.</p>
+        </div>
+        <div class="secret-card">
+            <span class="secret-emoji">📸</span>
+            <h3>صورتنا المخفية</h3>
+            <p>هنا صورة لا تظهر في المعرض العام، لأنها مميزة جداً.</p>
+            <img src="images/photo1.jpg" alt="صورة سرية" style="max-width: 200px; border-radius: 12px; margin-top: 10px;">
+        </div>
+        <div class="secret-card">
+            <span class="secret-emoji">🎵</span>
+            <h3>أغنيتنا التي لا يسمعها غيرنا</h3>
+            <p>اضغط لتشغيل أغنيتنا السرية.</p>
+            <button onclick="openVideoModal('JGwWNGJdvx8', 'أغنيتنا السرية', 'لحظة خاصة', 'هذه الأغنية تعني لنا الكثير.')" class="secret-song-btn">▶️ شغّل الأغنية</button>
+        </div>
+        <button class="secret-lock-btn" onclick="lockSecret()">🔒 إغلاق الركن السري</button>
+    </div>
+</section>
+
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>✨ صُنع بالحب والذكريات ✨</p>
+        </div>
+    </footer>
+
+    <!-- نافذة عرض الصورة المكبرة -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="صورة مكبرة">
+        <div id="lightbox-caption">
+            <span id="lightbox-date"></span>
+            <p id="lightbox-desc"></p>
+        </div>
+    </div>
+    <!-- زر العودة إلى الأعلى -->
+<button class="back-to-top" id="back-to-top" onclick="scrollToTop()" title="العودة إلى الأعلى">⬆️</button>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
